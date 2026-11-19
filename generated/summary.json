@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-11-19T09:41:25Z",
+  "source": "live-vpa",
+  "buffer": 1.1,
+  "workloads": [
+    {
+      "name": "over-provisioned",
+      "qosClass": "Burstable",
+      "current": {
+        "cpu": "6",
+        "memory": "6Gi"
+      },
+      "target": {
+        "cpu": "2406m",
+        "memory": "48Mi"
+      },
+      "applied": {
+        "cpu": "2650m",
+        "memory": "52Mi"
+      },
+      "currentMonthlyCostUsd": 262.8,
+      "appliedMonthlyCostUsd": 93.3,
+      "monthlyDeltaUsd": -169.5,
+      "patch": "generated/patches/over-provisioned.yaml",
+      "manifest": "generated/workloads/over-provisioned.yaml"
+    },
+    {
+      "name": "under-provisioned",
+      "qosClass": "Burstable",
+      "current": {
+        "cpu": "250m",
+        "memory": "64Mi"
+      },
+      "target": {
+        "cpu": "587m",
+        "memory": "121Mi"
+      },
+      "applied": {
+        "cpu": "650m",
+        "memory": "134Mi"
+      },
+      "currentMonthlyCostUsd": 9.31,
+      "appliedMonthlyCostUsd": 23.92,
+      "monthlyDeltaUsd": 14.61,
+      "patch": "generated/patches/under-provisioned.yaml",
+      "manifest": "generated/workloads/under-provisioned.yaml"
+    },
+    {
+      "name": "right-sized",
+      "qosClass": "Guaranteed",
+      "current": {
+        "cpu": "1250m",
+        "memory": "20Mi"
+      },
+      "target": {
+        "cpu": "1168m",
+        "memory": "20Mi"
+      },
+      "applied": {
+        "cpu": "1250m",
+        "memory": "20Mi"
+      },
+      "currentMonthlyCostUsd": 43.97,
+      "appliedMonthlyCostUsd": 43.97,
+      "monthlyDeltaUsd": 0.0,
+      "patch": "generated/patches/right-sized.yaml",
+      "manifest": "generated/workloads/right-sized.yaml"
+    }
+  ],
+  "totals": {
+    "current": {
+      "cpu": "7500m",
+      "memory": "6228Mi"
+    },
+    "applied": {
+      "cpu": "4550m",
+      "memory": "206Mi"
+    },
+    "currentMonthlyCostUsd": 316.08,
+    "appliedMonthlyCostUsd": 161.19,
+    "monthlyDeltaUsd": -154.88,
+    "monthlySavingsUsd": 154.88
+  }
+}

@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: under-provisioned
+spec:
+  template:
+    spec:
+      containers:
+      - name: app
+        resources:
+          requests:
+            cpu: 650m
+            memory: 134Mi
+          limits:
+            cpu: 1300m
+            memory: 268Mi

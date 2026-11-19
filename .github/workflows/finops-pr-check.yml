@@ -1,0 +1,91 @@
+name: finops-pr-check
+
+on:
+  pull_request:
+    paths:
+      - "cluster/**"
+      - "policies/**"
+      - "terraform/**"
+      - "fixtures/k8s/**"
+      - "scripts/**"
+      - "ci/**"
+      - "tests/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: finops-pr-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  finops-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4.2.2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install Conftest (pinned)
+        run: |
+          set -euo pipefail
+          CONFTEST_VERSION=0.71.1
+          curl -fsSL --retry 3 \
+            "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}/conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz" \
+            -o /tmp/conftest.tgz
+          tar -xzf /tmp/conftest.tgz -C /tmp conftest
+          sudo install -m 0755 /tmp/conftest /usr/local/bin/conftest
+          conftest --version
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests/unit -p 'test_*.py' -v
+
+      - name: Kubernetes policy gate
+        run: bash scripts/policy_check.sh all
+
+      - name: Infracost budget gate (offline, deterministic)
+        run: bash scripts/infracost_check.sh all
+
+      - name: PR gate end-to-end demo
+        run: bash scripts/offline_pr_gate.sh
+
+      - name: Publish markdown summary to the PR
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f results/pr-comment-good.md ]; then
+            gh pr comment "${{ github.event.pull_request.number }}" --body-file results/pr-comment-good.md
+          else
+            echo "No PR comment artifact was produced."
+          fi
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: finops-evidence
+          path: results/
+          if-no-files-found: warn
+
+      # Optional real-pricing path. Enable only after adding the repository secret.
+      # The default gate above never needs a key and never calls the network.
+      - name: Real Infracost (optional)
+        if: ${{ secrets.INFRACOST_API_KEY != '' }}
+        env:
+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+        run: |
+          curl -fsSL --retry 3 \
+            https://github.com/infracost/infracost/releases/download/v0.10.50/infracost-linux-amd64.tar.gz \
+            -o /tmp/infracost.tgz
+          tar -xzf /tmp/infracost.tgz -C /tmp infracost-linux-amd64
+          sudo install -m 0755 /tmp/infracost-linux-amd64 /usr/local/bin/infracost
+          bash scripts/infracost_real.sh

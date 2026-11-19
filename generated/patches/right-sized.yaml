@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: right-sized
+spec:
+  template:
+    spec:
+      containers:
+      - name: app
+        resources:
+          requests:
+            cpu: 1250m
+            memory: 20Mi
+          limits:
+            cpu: 1250m
+            memory: 20Mi

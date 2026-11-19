@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: under-provisioned
+  namespace: finops-demo
+  labels:
+    app.kubernetes.io/name: under-provisioned
+    app.kubernetes.io/part-of: finops-rightsizing
+    cost-center: cc-finops-demo
+    workload-profile: under-provisioned
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: under-provisioned
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: under-provisioned
+        app.kubernetes.io/part-of: finops-rightsizing
+        cost-center: cc-finops-demo
+        workload-profile: under-provisioned
+    spec:
+      containers:
+      - name: app
+        image: polinux/stress:1.0.4
+        command:
+        - stress
+        args:
+        - --cpu
+        - '1'
+        - --vm
+        - '1'
+        - --vm-bytes
+        - 96M
+        - --timeout
+        - '86400'
+        resources:
+          requests:
+            cpu: 650m
+            memory: 134Mi
+          limits:
+            cpu: 1300m
+            memory: 268Mi

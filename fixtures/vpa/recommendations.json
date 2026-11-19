@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-19T00:00:00Z",
+  "source": "fixture-fallback",
+  "sourceDetail": "Committed fixture shaped exactly like a live export. Used only when the VPA cold-start window expires.",
+  "namespace": "finops-demo",
+  "costModel": {
+    "currency": "USD",
+    "hoursPerMonth": 730,
+    "node": {
+      "instanceType": "m5.xlarge",
+      "hourlyUsd": 0.192,
+      "vcpu": 4,
+      "memoryGb": 16
+    },
+    "costPerVcpuHour": 0.048,
+    "costPerGbHour": 0.012
+  },
+  "workloads": [
+    {
+      "name": "over-provisioned",
+      "kind": "Deployment",
+      "vpaName": "goldilocks-over-provisioned",
+      "qosClass": "Burstable",
+      "recommendedQoS": "Burstable",
+      "current": {
+        "cpu": "6",
+        "memory": "6Gi"
+      },
+      "target": {
+        "cpu": "2406m",
+        "memory": "47Mi"
+      },
+      "containers": [
+        {
+          "name": "app",
+          "current": {
+            "requests": {
+              "cpu": "6",
+              "memory": "6Gi"
+            },
+            "limits": {
+              "cpu": "12",
+              "memory": "12Gi"
+            }
+          },
+          "vpa": {
+            "lowerBound": {
+              "cpu": "900m",
+              "memory": "40Mi"
+            },
+            "target": {
+              "cpu": "2406m",
+              "memory": "47Mi"
+            },
+            "upperBound": {
+              "cpu": "2800m",
+              "memory": "64Mi"
+            }
+          },
+          "recommended": {
+            "requests": {
+              "cpu": "2406m",
+              "memory": "47Mi"
+            },
+            "limits": {
+              "cpu": "4812m",
+              "memory": "94Mi"
+            },
+            "qosClass": "Burstable"
+          }
+        }
+      ],
+      "currentMonthlyCostUsd": 262.8,
+      "recommendedMonthlyCostUsd": 84.71,
+      "monthlyDeltaUsd": -178.09
+    },
+    {
+      "name": "under-provisioned",
+      "kind": "Deployment",
+      "vpaName": "goldilocks-under-provisioned",
+      "qosClass": "Burstable",
+      "recommendedQoS": "Burstable",
+      "current": {
+        "cpu": "250m",
+        "memory": "64Mi"
+      },
+      "target": {
+        "cpu": "550m",
+        "memory": "121Mi"
+      },
+      "containers": [
+        {
+          "name": "app",
+          "current": {
+            "requests": {
+              "cpu": "250m",
+              "memory": "64Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "128Mi"
+            }
+          },
+          "vpa": {
+            "lowerBound": {
+              "cpu": "420m",
+              "memory": "96Mi"
+            },
+            "target": {
+              "cpu": "550m",
+              "memory": "121Mi"
+            },
+            "upperBound": {
+              "cpu": "700m",
+              "memory": "160Mi"
+            }
+          },
+          "recommended": {
+            "requests": {
+              "cpu": "550m",
+              "memory": "121Mi"
+            },
+            "limits": {
+              "cpu": "1100m",
+              "memory": "242Mi"
+            },
+            "qosClass": "Burstable"
+          }
+        }
+      ],
+      "currentMonthlyCostUsd": 9.31,
+      "recommendedMonthlyCostUsd": 20.31,
+      "monthlyDeltaUsd": 11.0
+    },
+    {
+      "name": "right-sized",
+      "kind": "Deployment",
+      "vpaName": "goldilocks-right-sized",
+      "qosClass": "Guaranteed",
+      "recommendedQoS": "Guaranteed",
+      "current": {
+        "cpu": "1250m",
+        "memory": "20Mi"
+      },
+      "target": {
+        "cpu": "1150m",
+        "memory": "20Mi"
+      },
+      "containers": [
+        {
+          "name": "app",
+          "current": {
+            "requests": {
+              "cpu": "1250m",
+              "memory": "20Mi"
+            },
+            "limits": {
+              "cpu": "1250m",
+              "memory": "20Mi"
+            }
+          },
+          "vpa": {
+            "lowerBound": {
+              "cpu": "900m",
+              "memory": "170Mi"
+            },
+            "target": {
+              "cpu": "1150m",
+              "memory": "20Mi"
+            },
+            "upperBound": {
+              "cpu": "1400m",
+              "memory": "24Mi"
+            }
+          },
+          "recommended": {
+            "requests": {
+              "cpu": "1150m",
+              "memory": "20Mi"
+            },
+            "limits": {
+              "cpu": "1150m",
+              "memory": "20Mi"
+            },
+            "qosClass": "Guaranteed"
+          }
+        }
+      ],
+      "currentMonthlyCostUsd": 44.24,
+      "recommendedMonthlyCostUsd": 42.59,
+      "monthlyDeltaUsd": -1.65
+    }
+  ]
+}

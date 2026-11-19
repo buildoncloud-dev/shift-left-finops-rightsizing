@@ -1,0 +1,246 @@
+{
+  "generatedAt": "2026-11-19T09:41:28Z",
+  "cluster": {
+    "name": "finops-poc",
+    "context": "kind-finops-poc"
+  },
+  "recommendations": {
+    "source": "live-vpa",
+    "fallbackReason": null,
+    "namespace": "finops-demo",
+    "workloads": 3
+  },
+  "savings": {
+    "current": {
+      "cpu": "7500m",
+      "memory": "6228Mi"
+    },
+    "applied": {
+      "cpu": "4550m",
+      "memory": "206Mi"
+    },
+    "currentMonthlyCostUsd": 316.08,
+    "appliedMonthlyCostUsd": 161.19,
+    "monthlyDeltaUsd": -154.88,
+    "monthlySavingsUsd": 154.88
+  },
+  "timing": {
+    "phases": [
+      {
+        "name": "test-unit",
+        "seconds": 0.44,
+        "budgetSeconds": 60,
+        "status": "pass",
+        "exitCode": 0,
+        "note": "",
+        "startedAt": "2026-11-19T09:40:04Z",
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/tests/unit",
+          "-p",
+          "test_*.py",
+          "-v"
+        ]
+      },
+      {
+        "name": "policies-offline",
+        "seconds": 5.8,
+        "budgetSeconds": 120,
+        "status": "pass",
+        "exitCode": 0,
+        "note": "",
+        "startedAt": "2026-11-19T09:40:04Z",
+        "command": [
+          "bash",
+          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/policy_check.sh",
+          "all"
+        ]
+      },
+      {
+        "name": "infracost-offline",
+        "seconds": 5.9,
+        "budgetSeconds": 120,
+        "status": "pass",
+        "exitCode": 0,
+        "note": "",
+        "startedAt": "2026-11-19T09:40:10Z",
+        "command": [
+          "bash",
+          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/infracost_check.sh",
+          "all"
+        ]
+      },
+      {
+        "name": "pr-offline",
+        "seconds": 11.23,
+        "budgetSeconds": 120,
+        "status": "pass",
+        "exitCode": 0,
+        "note": "",
+        "startedAt": "2026-11-19T09:40:16Z",
+        "command": [
+          "bash",
+          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/offline_pr_gate.sh"
+        ]
+      },
+      {
+        "name": "recommendations",
+        "seconds": 7.41,
+        "budgetSeconds": 330,
+        "status": "pass",
+        "exitCode": 0,
+        "note": "",
+        "startedAt": "2026-11-19T09:40:31Z",
+        "command": [
+          "bash",
+          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/wait-recommendations.sh"
+        ]
+      },
+      {
+        "name": "export",
+        "seconds": 5.07,
+        "budgetSeconds": 60,
+        "status": "pass",
+        "exitCode": 0,
+        "note": "",
+        "startedAt": "2026-11-19T09:40:38Z",
+        "command": [
+          "python3",
+          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/collect_recommendations.py",
+          "--allow-fixture"
+        ]
+      },
+      {
+        "name": "overlay",
+        "seconds": 0.21,
+        "budgetSeconds": 60,
+        "status": "pass",
+        "exitCode": 0,
+        "note": "",
+        "startedAt": "2026-11-19T09:40:43Z",
+        "command": [
+          "python3",
+          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/recommend_to_patch.py"
+        ]
+      },
+      {
+        "name": "policy-generated",
+        "seconds": 2.9,
+        "budgetSeconds": 60,
+        "status": "pass",
+        "exitCode": 0,
+        "note": "",
+        "startedAt": "2026-11-19T09:40:44Z",
+        "command": [
+          "bash",
+          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/policy_check.sh",
+          "generated"
+        ]
+      },
+      {
+        "name": "summary",
+        "seconds": 0.13,
+        "budgetSeconds": 20,
+        "status": "pass",
+        "exitCode": 0,
+        "note": "",
+        "startedAt": "2026-11-19T09:40:47Z",
+        "command": [
+          "python3",
+          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/summary.py"
+        ]
+      },
+      {
+        "name": "report",
+        "seconds": 0.12,
+        "budgetSeconds": 20,
+        "status": "pass",
+        "exitCode": 0,
+        "note": "",
+        "startedAt": "2026-11-19T09:40:47Z",
+        "command": [
+          "python3",
+          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/report.py"
+        ]
+      }
+    ],
+    "totalSeconds": 39.21,
+    "coldUpBudgetSeconds": 720,
+    "warmDemoBudgetSeconds": 900,
+    "overBudgetPhases": []
+  },
+  "policy": {
+    "good": {
+      "label": "kubernetes-good",
+      "expectation": "good",
+      "passed": true,
+      "violationCount": 0,
+      "violations": [],
+      "artifact": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/results/policy-good.json"
+    },
+    "bad": {
+      "label": "kubernetes-bad",
+      "expectation": "bad",
+      "passed": true,
+      "violationCount": 9,
+      "violations": [
+        "container \"api\" CPU limit 500m is more than 2x request 100m",
+        "container \"api\" memory limit 256Mi is more than 2x request 64Mi",
+        "Deployment/bad-resources: container \"api\" is missing resources.limits.cpu",
+        "Deployment/bad-resources: container \"api\" is missing resources.limits.memory",
+        "Deployment/bad-resources: container \"api\" is missing resources.requests.cpu",
+        "Deployment/bad-resources: container \"api\" is missing resources.requests.memory",
+        "Deployment/bad-image: container \"mutable\" uses the mutable latest tag",
+        "Deployment/bad-image: container \"untagged\" image \"busybox\" has no tag",
+        "Deployment/bad-label: missing or invalid cost-center label (got \"\", want cc-<lowercase-name>)"
+      ],
+      "artifact": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/results/policy-bad.json"
+    },
+    "generated": {
+      "label": "kubernetes-generated",
+      "expectation": "good",
+      "passed": true,
+      "violationCount": 0,
+      "violations": [],
+      "artifact": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/results/policy-generated.json"
+    }
+  },
+  "infracost": {
+    "bad": {
+      "variant": "bad",
+      "expectation": "fail",
+      "passed": true,
+      "baseMonthlyCostUsd": 182.11,
+      "headMonthlyCostUsd": 803.64,
+      "deltaMonthlyCostUsd": 621.53,
+      "violations": [
+        "monthly cost increase $621.53 exceeds the allowed budget of $%!f(int64=75)",
+        "resulting monthly cost $803.64 exceeds the ceiling of $%!f(int64=600)"
+      ],
+      "artifact": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/results/infracost-pr-bad.json"
+    },
+    "good": {
+      "variant": "good",
+      "expectation": "pass",
+      "passed": true,
+      "baseMonthlyCostUsd": 182.11,
+      "headMonthlyCostUsd": 196.12,
+      "deltaMonthlyCostUsd": 14.01,
+      "violations": [],
+      "artifact": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/results/infracost-pr-good.json"
+    }
+  },
+  "gates": {
+    "offlinePr": {
+      "badExitCode": 1,
+      "goodExitCode": 0,
+      "badBlocked": true,
+      "goodPassed": true
+    }
+  },
+  "scenarios": {}
+}

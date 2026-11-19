@@ -1,0 +1,10 @@
+{
+  "variant": "good",
+  "expectation": "pass",
+  "passed": true,
+  "baseMonthlyCostUsd": 182.11,
+  "headMonthlyCostUsd": 196.12,
+  "deltaMonthlyCostUsd": 14.01,
+  "violations": [],
+  "artifact": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/results/infracost-pr-good.json"
+}

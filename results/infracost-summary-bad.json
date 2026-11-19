@@ -1,0 +1,13 @@
+{
+  "variant": "bad",
+  "expectation": "fail",
+  "passed": true,
+  "baseMonthlyCostUsd": 182.11,
+  "headMonthlyCostUsd": 803.64,
+  "deltaMonthlyCostUsd": 621.53,
+  "violations": [
+    "monthly cost increase $621.53 exceeds the allowed budget of $%!f(int64=75)",
+    "resulting monthly cost $803.64 exceeds the ceiling of $%!f(int64=600)"
+  ],
+  "artifact": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/results/infracost-pr-bad.json"
+}

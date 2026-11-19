@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bad-image
+  namespace: finops-demo
+  labels:
+    app.kubernetes.io/name: bad-image
+    cost-center: cc-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bad-image
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: bad-image
+        cost-center: cc-demo
+    spec:
+      containers:
+        - name: mutable
+          image: nginx:latest
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+        - name: untagged
+          image: busybox
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi

@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bad-resources
+  namespace: finops-demo
+  labels:
+    app.kubernetes.io/name: bad-resources
+    cost-center: cc-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bad-resources
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: bad-resources
+        cost-center: cc-demo
+    spec:
+      containers:
+        - name: api
+          image: nginx:1.27.3

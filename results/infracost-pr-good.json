@@ -1,0 +1,133 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "platform": "infracost-mock",
+    "basePath": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/terraform/baseline",
+    "headPath": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/terraform/pr-good",
+    "generatedAt": "2026-11-19T09:40:25Z"
+  },
+  "currency": "USD",
+  "baseTotalMonthlyCost": "182.11",
+  "headTotalMonthlyCost": "196.12",
+  "totalMonthlyCost": "196.12",
+  "diffTotalMonthlyCost": "14.01",
+  "projects": [
+    {
+      "metadata": {
+        "basePath": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/terraform/baseline",
+        "headPath": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/terraform/pr-good"
+      },
+      "diff": {
+        "resources": [
+          {
+            "name": "aws_eks_cluster.main",
+            "resourceType": "aws_eks_cluster",
+            "baseMonthlyCost": "73.00",
+            "headMonthlyCost": "73.00",
+            "monthlyCost": "0.00"
+          },
+          {
+            "name": "aws_eks_node_group.apps",
+            "resourceType": "aws_eks_node_group",
+            "baseMonthlyCost": "60.74",
+            "headMonthlyCost": "60.74",
+            "monthlyCost": "0.00"
+          },
+          {
+            "name": "aws_instance.batch",
+            "resourceType": "aws_instance",
+            "baseMonthlyCost": "30.37",
+            "headMonthlyCost": "30.37",
+            "monthlyCost": "0.00"
+          },
+          {
+            "name": "aws_db_instance.orders",
+            "resourceType": "aws_db_instance",
+            "baseMonthlyCost": "14.01",
+            "headMonthlyCost": "27.22",
+            "monthlyCost": "13.21"
+          },
+          {
+            "name": "aws_ebs_volume.data",
+            "resourceType": "aws_ebs_volume",
+            "baseMonthlyCost": "4.00",
+            "headMonthlyCost": "4.80",
+            "monthlyCost": "0.80"
+          }
+        ],
+        "totalMonthlyCost": "14.01"
+      },
+      "breakdown": {
+        "resources": [
+          {
+            "name": "aws_eks_cluster.main",
+            "resourceType": "aws_eks_cluster",
+            "hourlyCost": "0.10",
+            "monthlyCost": "73.00",
+            "costComponents": [
+              {
+                "name": "EKS control plane",
+                "hourlyCost": "0.10",
+                "monthlyCost": "73.00"
+              }
+            ]
+          },
+          {
+            "name": "aws_eks_node_group.apps",
+            "resourceType": "aws_eks_node_group",
+            "hourlyCost": "0.08",
+            "monthlyCost": "60.74",
+            "costComponents": [
+              {
+                "name": "t3.medium x2",
+                "hourlyCost": "0.08",
+                "monthlyCost": "60.74"
+              }
+            ]
+          },
+          {
+            "name": "aws_instance.batch",
+            "resourceType": "aws_instance",
+            "hourlyCost": "0.04",
+            "monthlyCost": "30.37",
+            "costComponents": [
+              {
+                "name": "t3.medium x1",
+                "hourlyCost": "0.04",
+                "monthlyCost": "30.37"
+              }
+            ]
+          },
+          {
+            "name": "aws_db_instance.orders",
+            "resourceType": "aws_db_instance",
+            "hourlyCost": "0.04",
+            "monthlyCost": "27.22",
+            "costComponents": [
+              {
+                "name": "db.t3.small + 30GB gp3",
+                "hourlyCost": "0.04",
+                "monthlyCost": "27.22"
+              }
+            ]
+          },
+          {
+            "name": "aws_ebs_volume.data",
+            "resourceType": "aws_ebs_volume",
+            "hourlyCost": "0.01",
+            "monthlyCost": "4.80",
+            "costComponents": [
+              {
+                "name": "60GB gp3",
+                "hourlyCost": "0.01",
+                "monthlyCost": "4.80"
+              }
+            ]
+          }
+        ],
+        "totalHourlyCost": "0.27",
+        "totalMonthlyCost": "196.12"
+      }
+    }
+  ]
+}

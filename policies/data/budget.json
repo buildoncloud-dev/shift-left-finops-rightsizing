@@ -1,0 +1,6 @@
+{
+  "budget": {
+    "maxMonthlyIncreaseUsd": 75,
+    "maxTotalMonthlyCostUsd": 600
+  }
+}

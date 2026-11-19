@@ -1,0 +1,13 @@
+{
+  "currency": "USD",
+  "hoursPerMonth": 730,
+  "node": {
+    "instanceType": "m5.xlarge",
+    "hourlyUsd": 0.192,
+    "vcpu": 4,
+    "memoryGb": 16
+  },
+  "costPerVcpuHour": 0.048,
+  "costPerGbHour": 0.012,
+  "note": "Reservation-cost lens: an m5.xlarge is split evenly across its 4 vCPU and 16 GiB. Used only to compare requests before and after right-sizing."
+}

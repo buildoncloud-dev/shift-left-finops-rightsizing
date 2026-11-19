@@ -1,0 +1,37 @@
+# Fast profile for the local POC.
+# Goldilocks chart 11.3.1 vendors VPA chart 5.2.0 and metrics-server 3.14.0.
+image:
+  tag: v4.16.4
+  pullPolicy: IfNotPresent
+
+dashboard:
+  replicaCount: 1
+  service:
+    type: NodePort
+
+vpa:
+  enabled: true
+  # Recommendation-only: never evict or mutate pods.
+  updater:
+    enabled: false
+  admissionController:
+    enabled: false
+  recommender:
+    image:
+      tag: "1.7.1"
+      pullPolicy: IfNotPresent
+    extraArgs:
+      # VPA 1.7.x exposes one recommender loop interval (metrics fetch cadence).
+      # 10s keeps the cold-start window inside the 5 minute budget.
+      recommender-interval: 10s
+      pod-recommendation-min-cpu-millicores: 5
+      pod-recommendation-min-memory-mb: 20
+
+metrics-server:
+  enabled: true
+  image:
+    tag: v0.9.0
+  # kind kubelets use self-signed serving certs; 15s metrics keep VPA fed.
+  args:
+    - --kubelet-insecure-tls
+    - --metric-resolution=15s

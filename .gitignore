@@ -1,0 +1,12 @@
+# Local POC artifacts
+.tools/
+.venv/
+.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+results/*.log
+results/timings.jsonl
+results/tmp/
+generated/tmp/

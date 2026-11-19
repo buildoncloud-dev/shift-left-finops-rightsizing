@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bad-ratio
+  namespace: finops-demo
+  labels:
+    app.kubernetes.io/name: bad-ratio
+    cost-center: cc-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bad-ratio
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: bad-ratio
+        cost-center: cc-demo
+    spec:
+      containers:
+        - name: api
+          image: nginx:1.27.3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi

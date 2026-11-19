@@ -1,0 +1,89 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "platform": "infracost-mock",
+    "path": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/terraform/baseline",
+    "generatedAt": "2026-11-19T09:40:10Z"
+  },
+  "currency": "USD",
+  "projects": [
+    {
+      "metadata": {
+        "path": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/terraform/baseline"
+      },
+      "breakdown": {
+        "resources": [
+          {
+            "name": "aws_eks_cluster.main",
+            "resourceType": "aws_eks_cluster",
+            "hourlyCost": "0.10",
+            "monthlyCost": "73.00",
+            "costComponents": [
+              {
+                "name": "EKS control plane",
+                "hourlyCost": "0.10",
+                "monthlyCost": "73.00"
+              }
+            ]
+          },
+          {
+            "name": "aws_eks_node_group.apps",
+            "resourceType": "aws_eks_node_group",
+            "hourlyCost": "0.08",
+            "monthlyCost": "60.74",
+            "costComponents": [
+              {
+                "name": "t3.medium x2",
+                "hourlyCost": "0.08",
+                "monthlyCost": "60.74"
+              }
+            ]
+          },
+          {
+            "name": "aws_instance.batch",
+            "resourceType": "aws_instance",
+            "hourlyCost": "0.04",
+            "monthlyCost": "30.37",
+            "costComponents": [
+              {
+                "name": "t3.medium x1",
+                "hourlyCost": "0.04",
+                "monthlyCost": "30.37"
+              }
+            ]
+          },
+          {
+            "name": "aws_db_instance.orders",
+            "resourceType": "aws_db_instance",
+            "hourlyCost": "0.02",
+            "monthlyCost": "14.01",
+            "costComponents": [
+              {
+                "name": "db.t3.micro + 20GB gp3",
+                "hourlyCost": "0.02",
+                "monthlyCost": "14.01"
+              }
+            ]
+          },
+          {
+            "name": "aws_ebs_volume.data",
+            "resourceType": "aws_ebs_volume",
+            "hourlyCost": "0.01",
+            "monthlyCost": "4.00",
+            "costComponents": [
+              {
+                "name": "50GB gp3",
+                "hourlyCost": "0.01",
+                "monthlyCost": "4.00"
+              }
+            ]
+          }
+        ],
+        "totalHourlyCost": "0.25",
+        "totalMonthlyCost": "182.11"
+      }
+    }
+  ],
+  "totalHourlyCost": "0.25",
+  "totalMonthlyCost": "182.11"
+}

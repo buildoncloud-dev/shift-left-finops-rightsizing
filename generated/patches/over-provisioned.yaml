@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: over-provisioned
+spec:
+  template:
+    spec:
+      containers:
+      - name: app
+        resources:
+          requests:
+            cpu: 2650m
+            memory: 52Mi
+          limits:
+            cpu: 5300m
+            memory: 104Mi
