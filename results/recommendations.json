@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-19T09:40:43Z",
+  "generatedAt": "2026-11-19T09:49:46Z",
   "source": "live-vpa",
   "sourceDetail": "VPA CR status.recommendation (the data Goldilocks renders) plus live Deployment specs",
   "namespace": "finops-demo",
@@ -47,16 +47,16 @@
           },
           "vpa": {
             "lowerBound": {
-              "cpu": "2154m",
-              "memory": "44377974"
+              "cpu": "2216m",
+              "memory": "45656310"
             },
             "target": {
               "cpu": "2406m",
               "memory": "49566436"
             },
             "upperBound": {
-              "cpu": "139168m",
-              "memory": "2867027008"
+              "cpu": "103317m",
+              "memory": "2128469382"
             }
           },
           "recommended": {
@@ -105,16 +105,16 @@
           },
           "vpa": {
             "lowerBound": {
-              "cpu": "525m",
-              "memory": "98277781"
+              "cpu": "540m",
+              "memory": "116774777"
             },
             "target": {
               "cpu": "587m",
               "memory": "126805489"
             },
             "upperBound": {
-              "cpu": "34085m",
-              "memory": "7363261400"
+              "cpu": "25278m",
+              "memory": "5460785162"
             }
           },
           "recommended": {
@@ -163,7 +163,7 @@
           },
           "vpa": {
             "lowerBound": {
-              "cpu": "553m",
+              "cpu": "934m",
               "memory": "20Mi"
             },
             "target": {
@@ -171,8 +171,8 @@
               "memory": "20Mi"
             },
             "upperBound": {
-              "cpu": "529519m",
-              "memory": "5213594240"
+              "cpu": "139030m",
+              "memory": "1368877049"
             }
           },
           "recommended": {

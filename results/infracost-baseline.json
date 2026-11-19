@@ -2,14 +2,14 @@
   "version": "0.2",
   "metadata": {
     "platform": "infracost-mock",
-    "path": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/terraform/baseline",
-    "generatedAt": "2026-11-19T09:40:10Z"
+    "path": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/terraform/baseline",
+    "generatedAt": "2026-11-19T09:49:12Z"
   },
   "currency": "USD",
   "projects": [
     {
       "metadata": {
-        "path": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/terraform/baseline"
+        "path": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/terraform/baseline"
       },
       "breakdown": {
         "resources": [

@@ -1,16 +1,16 @@
 [
 	{
-		"filename": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/generated/workloads/over-provisioned.yaml",
+		"filename": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/generated/workloads/over-provisioned.yaml",
 		"namespace": "main",
 		"successes": 9
 	},
 	{
-		"filename": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/generated/workloads/right-sized.yaml",
+		"filename": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/generated/workloads/right-sized.yaml",
 		"namespace": "main",
 		"successes": 9
 	},
 	{
-		"filename": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/generated/workloads/under-provisioned.yaml",
+		"filename": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/generated/workloads/under-provisioned.yaml",
 		"namespace": "main",
 		"successes": 9
 	}

@@ -1,6 +1,6 @@
 [
 	{
-		"filename": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/fixtures/k8s/good/good-deployment.yaml",
+		"filename": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/fixtures/k8s/good/good-deployment.yaml",
 		"namespace": "main",
 		"successes": 9
 	}

@@ -1,6 +1,57 @@
 [
 	{
-		"filename": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/fixtures/k8s/bad/bad-resources.yaml",
+		"filename": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/fixtures/k8s/bad/bad-image.yaml",
+		"namespace": "main",
+		"successes": 7,
+		"failures": [
+			{
+				"msg": "Deployment/bad-image: container \"mutable\" uses the mutable latest tag",
+				"metadata": {
+					"query": "data.main.deny"
+				}
+			},
+			{
+				"msg": "Deployment/bad-image: container \"untagged\" image \"busybox\" has no tag",
+				"metadata": {
+					"query": "data.main.deny"
+				}
+			}
+		]
+	},
+	{
+		"filename": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/fixtures/k8s/bad/bad-label.yaml",
+		"namespace": "main",
+		"successes": 8,
+		"failures": [
+			{
+				"msg": "Deployment/bad-label: missing or invalid cost-center label (got \"\", want cc-\u003clowercase-name\u003e)",
+				"metadata": {
+					"query": "data.main.deny"
+				}
+			}
+		]
+	},
+	{
+		"filename": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/fixtures/k8s/bad/bad-ratio.yaml",
+		"namespace": "main",
+		"successes": 7,
+		"failures": [
+			{
+				"msg": "container \"api\" CPU limit 500m is more than 2x request 100m",
+				"metadata": {
+					"query": "data.main.deny"
+				}
+			},
+			{
+				"msg": "container \"api\" memory limit 256Mi is more than 2x request 64Mi",
+				"metadata": {
+					"query": "data.main.deny"
+				}
+			}
+		]
+	},
+	{
+		"filename": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/fixtures/k8s/bad/bad-resources.yaml",
 		"namespace": "main",
 		"successes": 5,
 		"failures": [
@@ -24,57 +75,6 @@
 			},
 			{
 				"msg": "Deployment/bad-resources: container \"api\" is missing resources.requests.memory",
-				"metadata": {
-					"query": "data.main.deny"
-				}
-			}
-		]
-	},
-	{
-		"filename": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/fixtures/k8s/bad/bad-image.yaml",
-		"namespace": "main",
-		"successes": 7,
-		"failures": [
-			{
-				"msg": "Deployment/bad-image: container \"mutable\" uses the mutable latest tag",
-				"metadata": {
-					"query": "data.main.deny"
-				}
-			},
-			{
-				"msg": "Deployment/bad-image: container \"untagged\" image \"busybox\" has no tag",
-				"metadata": {
-					"query": "data.main.deny"
-				}
-			}
-		]
-	},
-	{
-		"filename": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/fixtures/k8s/bad/bad-label.yaml",
-		"namespace": "main",
-		"successes": 8,
-		"failures": [
-			{
-				"msg": "Deployment/bad-label: missing or invalid cost-center label (got \"\", want cc-\u003clowercase-name\u003e)",
-				"metadata": {
-					"query": "data.main.deny"
-				}
-			}
-		]
-	},
-	{
-		"filename": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/fixtures/k8s/bad/bad-ratio.yaml",
-		"namespace": "main",
-		"successes": 7,
-		"failures": [
-			{
-				"msg": "container \"api\" CPU limit 500m is more than 2x request 100m",
-				"metadata": {
-					"query": "data.main.deny"
-				}
-			},
-			{
-				"msg": "container \"api\" memory limit 256Mi is more than 2x request 64Mi",
 				"metadata": {
 					"query": "data.main.deny"
 				}

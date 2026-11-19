@@ -2,9 +2,9 @@
   "version": "0.2",
   "metadata": {
     "platform": "infracost-mock",
-    "basePath": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/terraform/baseline",
-    "headPath": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/terraform/pr-good",
-    "generatedAt": "2026-11-19T09:40:25Z"
+    "basePath": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/terraform/baseline",
+    "headPath": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/terraform/pr-good",
+    "generatedAt": "2026-11-19T09:49:27Z"
   },
   "currency": "USD",
   "baseTotalMonthlyCost": "182.11",
@@ -14,8 +14,8 @@
   "projects": [
     {
       "metadata": {
-        "basePath": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/terraform/baseline",
-        "headPath": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/terraform/pr-good"
+        "basePath": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/terraform/baseline",
+        "headPath": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/terraform/pr-good"
       },
       "diff": {
         "resources": [

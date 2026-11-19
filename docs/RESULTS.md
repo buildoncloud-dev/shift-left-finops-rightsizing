@@ -1,6 +1,6 @@
 # Results — shift-left FinOps right-sizing
 
-Generated: 2026-11-19 09:41 UTC
+Generated: 2026-11-19 09:49 UTC
 
 > **Evidence provenance: LIVE.** Recommendations were read from VPA objects in the kind cluster (the same data Goldilocks renders) after the 10-second fast profile warmed up.
 
@@ -25,17 +25,15 @@ The overlay also preserves QoS: Guaranteed workloads keep `limits == requests`; 
 
 | Phase | Seconds | Budget | Status |
 |---|---:|---:|---|
-| test-unit | 0.44 | 60 | pass |
-| policies-offline | 5.80 | 120 | pass |
-| infracost-offline | 5.90 | 120 | pass |
-| pr-offline | 11.23 | 120 | pass |
-| recommendations | 7.41 | 330 | pass |
-| export | 5.07 | 60 | pass |
-| overlay | 0.21 | 60 | pass |
-| policy-generated | 2.90 | 60 | pass |
-| summary | 0.13 | 20 | pass |
-| report | 0.12 | 20 | pass |
-| **total** | **39.21** | cold up 720 / warm demo 900 | inside budget |
+| test-unit | 0.56 | 60 | pass |
+| policies-offline | 5.86 | 120 | pass |
+| infracost-offline | 5.95 | 120 | pass |
+| pr-offline | 11.68 | 120 | pass |
+| recommendations | 7.70 | 330 | pass |
+| export | 5.04 | 60 | pass |
+| overlay | 0.27 | 60 | pass |
+| policy-generated | 2.92 | 60 | pass |
+| **total** | **39.98** | cold up 720 / warm demo 900 | inside budget |
 
 No phase exceeded its stated budget. Polling is bounded at 2-second intervals with hard timeouts; there are no fixed readiness sleeps.
 

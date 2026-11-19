@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T09:48:44Z",
+  "generatedAt": "2026-11-19T09:49:49Z",
   "cluster": {
     "name": "finops-poc",
     "context": "kind-finops-poc"
@@ -28,19 +28,19 @@
     "phases": [
       {
         "name": "test-unit",
-        "seconds": 0.44,
+        "seconds": 0.56,
         "budgetSeconds": 60,
         "status": "pass",
         "exitCode": 0,
         "note": "",
-        "startedAt": "2026-11-19T09:40:04Z",
+        "startedAt": "2026-11-19T09:49:05Z",
         "command": [
           "python3",
           "-m",
           "unittest",
           "discover",
           "-s",
-          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/tests/unit",
+          "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/tests/unit",
           "-p",
           "test_*.py",
           "-v"
@@ -48,127 +48,101 @@
       },
       {
         "name": "policies-offline",
-        "seconds": 5.8,
+        "seconds": 5.86,
         "budgetSeconds": 120,
         "status": "pass",
         "exitCode": 0,
         "note": "",
-        "startedAt": "2026-11-19T09:40:04Z",
+        "startedAt": "2026-11-19T09:49:06Z",
         "command": [
           "bash",
-          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/policy_check.sh",
+          "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/scripts/policy_check.sh",
           "all"
         ]
       },
       {
         "name": "infracost-offline",
-        "seconds": 5.9,
+        "seconds": 5.95,
         "budgetSeconds": 120,
         "status": "pass",
         "exitCode": 0,
         "note": "",
-        "startedAt": "2026-11-19T09:40:10Z",
+        "startedAt": "2026-11-19T09:49:12Z",
         "command": [
           "bash",
-          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/infracost_check.sh",
+          "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/scripts/infracost_check.sh",
           "all"
         ]
       },
       {
         "name": "pr-offline",
-        "seconds": 11.23,
+        "seconds": 11.68,
         "budgetSeconds": 120,
         "status": "pass",
         "exitCode": 0,
         "note": "",
-        "startedAt": "2026-11-19T09:40:16Z",
+        "startedAt": "2026-11-19T09:49:18Z",
         "command": [
           "bash",
-          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/offline_pr_gate.sh"
+          "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/scripts/offline_pr_gate.sh"
         ]
       },
       {
         "name": "recommendations",
-        "seconds": 7.41,
+        "seconds": 7.7,
         "budgetSeconds": 330,
         "status": "pass",
         "exitCode": 0,
         "note": "",
-        "startedAt": "2026-11-19T09:40:31Z",
+        "startedAt": "2026-11-19T09:49:33Z",
         "command": [
           "bash",
-          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/wait-recommendations.sh"
+          "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/scripts/wait-recommendations.sh"
         ]
       },
       {
         "name": "export",
-        "seconds": 5.07,
+        "seconds": 5.04,
         "budgetSeconds": 60,
         "status": "pass",
         "exitCode": 0,
         "note": "",
-        "startedAt": "2026-11-19T09:40:38Z",
+        "startedAt": "2026-11-19T09:49:41Z",
         "command": [
           "python3",
-          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/collect_recommendations.py",
+          "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/scripts/collect_recommendations.py",
           "--allow-fixture"
         ]
       },
       {
         "name": "overlay",
-        "seconds": 0.21,
+        "seconds": 0.27,
         "budgetSeconds": 60,
         "status": "pass",
         "exitCode": 0,
         "note": "",
-        "startedAt": "2026-11-19T09:40:43Z",
+        "startedAt": "2026-11-19T09:49:46Z",
         "command": [
           "python3",
-          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/recommend_to_patch.py"
+          "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/scripts/recommend_to_patch.py"
         ]
       },
       {
         "name": "policy-generated",
-        "seconds": 2.9,
+        "seconds": 2.92,
         "budgetSeconds": 60,
         "status": "pass",
         "exitCode": 0,
         "note": "",
-        "startedAt": "2026-11-19T09:40:44Z",
+        "startedAt": "2026-11-19T09:49:46Z",
         "command": [
           "bash",
-          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/policy_check.sh",
+          "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/scripts/policy_check.sh",
           "generated"
-        ]
-      },
-      {
-        "name": "summary",
-        "seconds": 0.13,
-        "budgetSeconds": 20,
-        "status": "pass",
-        "exitCode": 0,
-        "note": "",
-        "startedAt": "2026-11-19T09:40:47Z",
-        "command": [
-          "python3",
-          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/summary.py"
-        ]
-      },
-      {
-        "name": "report",
-        "seconds": 0.12,
-        "budgetSeconds": 20,
-        "status": "pass",
-        "exitCode": 0,
-        "note": "",
-        "startedAt": "2026-11-19T09:40:47Z",
-        "command": [
-          "python3",
-          "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/scripts/report.py"
         ]
       }
     ],
-    "totalSeconds": 39.21,
+    "totalSeconds": 39.98,
     "coldUpBudgetSeconds": 720,
     "warmDemoBudgetSeconds": 900,
     "overBudgetPhases": []
@@ -180,7 +154,7 @@
       "passed": true,
       "violationCount": 0,
       "violations": [],
-      "artifact": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/results/policy-good.json"
+      "artifact": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/results/policy-good.json"
     },
     "bad": {
       "label": "kubernetes-bad",
@@ -188,15 +162,15 @@
       "passed": true,
       "violationCount": 9,
       "violations": [
+        "Deployment/bad-label: missing or invalid cost-center label (got \"\", want cc-<lowercase-name>)",
+        "container \"api\" CPU limit 500m is more than 2x request 100m",
+        "container \"api\" memory limit 256Mi is more than 2x request 64Mi",
         "Deployment/bad-resources: container \"api\" is missing resources.limits.cpu",
         "Deployment/bad-resources: container \"api\" is missing resources.limits.memory",
         "Deployment/bad-resources: container \"api\" is missing resources.requests.cpu",
         "Deployment/bad-resources: container \"api\" is missing resources.requests.memory",
         "Deployment/bad-image: container \"mutable\" uses the mutable latest tag",
-        "Deployment/bad-image: container \"untagged\" image \"busybox\" has no tag",
-        "Deployment/bad-label: missing or invalid cost-center label (got \"\", want cc-<lowercase-name>)",
-        "container \"api\" CPU limit 500m is more than 2x request 100m",
-        "container \"api\" memory limit 256Mi is more than 2x request 64Mi"
+        "Deployment/bad-image: container \"untagged\" image \"busybox\" has no tag"
       ],
       "artifact": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/results/policy-bad.json"
     },
@@ -206,7 +180,7 @@
       "passed": true,
       "violationCount": 0,
       "violations": [],
-      "artifact": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/results/policy-generated.json"
+      "artifact": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/results/policy-generated.json"
     }
   },
   "infracost": {
@@ -221,7 +195,7 @@
         "monthly cost increase $621.53 exceeds the allowed budget of $%!f(int64=75)",
         "resulting monthly cost $803.64 exceeds the ceiling of $%!f(int64=600)"
       ],
-      "artifact": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/results/infracost-pr-bad.json"
+      "artifact": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/results/infracost-pr-bad.json"
     },
     "good": {
       "variant": "good",
@@ -231,7 +205,7 @@
       "headMonthlyCostUsd": 196.12,
       "deltaMonthlyCostUsd": 14.01,
       "violations": [],
-      "artifact": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/results/infracost-pr-good.json"
+      "artifact": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/results/infracost-pr-good.json"
     }
   },
   "gates": {

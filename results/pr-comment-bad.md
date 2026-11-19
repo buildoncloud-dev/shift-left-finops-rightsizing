@@ -1,6 +1,6 @@
 ## FinOps PR gate — ❌ FAIL
 
-Variant: `bad` · Generated: 2026-11-19 09:40 UTC
+Variant: `bad` · Generated: 2026-11-19 09:49 UTC
 
 | Check | Result | Detail |
 |---|---|---|
@@ -10,15 +10,15 @@ Variant: `bad` · Generated: 2026-11-19 09:40 UTC
 
 <details><summary>Policy violations</summary>
 
-- Deployment/bad-resources: container "api" is missing resources.limits.cpu
-- Deployment/bad-resources: container "api" is missing resources.limits.memory
-- Deployment/bad-resources: container "api" is missing resources.requests.cpu
-- Deployment/bad-resources: container "api" is missing resources.requests.memory
 - Deployment/bad-image: container "mutable" uses the mutable latest tag
 - Deployment/bad-image: container "untagged" image "busybox" has no tag
 - Deployment/bad-label: missing or invalid cost-center label (got "", want cc-<lowercase-name>)
 - container "api" CPU limit 500m is more than 2x request 100m
 - container "api" memory limit 256Mi is more than 2x request 64Mi
+- Deployment/bad-resources: container "api" is missing resources.limits.cpu
+- Deployment/bad-resources: container "api" is missing resources.limits.memory
+- Deployment/bad-resources: container "api" is missing resources.requests.cpu
+- Deployment/bad-resources: container "api" is missing resources.requests.memory
 
 </details>
 
