@@ -71,10 +71,12 @@ cost from the documented `m5.xlarge` model:
 ## Quick start
 
 Prerequisites: Windows 11, WSL2 Ubuntu, Docker Desktop with WSL integration, GNU make,
-Python 3.10+, `curl`, `tar`. Everything else is downloaded into `.tools/bin`.
+Python 3.10+, `curl`, `tar`. The pinned CLI binaries are downloaded into `.tools/bin`;
+install the one Python dependency with `python3 -m pip install --user -r requirements.txt`.
 
 ```bash
 cd "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing"
+python3 -m pip install --user -r requirements.txt
 make tools          # pinned kind, helm, kubectl, conftest, infracost
 make test-offline   # unit + policy + cost gate, no cluster, ~20s
 make up             # kind + metrics-server + VPA + Goldilocks + workloads
