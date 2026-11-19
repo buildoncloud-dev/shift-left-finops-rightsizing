@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T09:41:28Z",
+  "generatedAt": "2026-11-19T09:48:44Z",
   "cluster": {
     "name": "finops-poc",
     "context": "kind-finops-poc"
@@ -188,17 +188,17 @@
       "passed": true,
       "violationCount": 9,
       "violations": [
-        "container \"api\" CPU limit 500m is more than 2x request 100m",
-        "container \"api\" memory limit 256Mi is more than 2x request 64Mi",
         "Deployment/bad-resources: container \"api\" is missing resources.limits.cpu",
         "Deployment/bad-resources: container \"api\" is missing resources.limits.memory",
         "Deployment/bad-resources: container \"api\" is missing resources.requests.cpu",
         "Deployment/bad-resources: container \"api\" is missing resources.requests.memory",
         "Deployment/bad-image: container \"mutable\" uses the mutable latest tag",
         "Deployment/bad-image: container \"untagged\" image \"busybox\" has no tag",
-        "Deployment/bad-label: missing or invalid cost-center label (got \"\", want cc-<lowercase-name>)"
+        "Deployment/bad-label: missing or invalid cost-center label (got \"\", want cc-<lowercase-name>)",
+        "container \"api\" CPU limit 500m is more than 2x request 100m",
+        "container \"api\" memory limit 256Mi is more than 2x request 64Mi"
       ],
-      "artifact": "/mnt/c/Users/PurpleLion/.openclaw-autoclaw/agents/auto-coder/workspace/.openclaw/tmp/slfrs/results/policy-bad.json"
+      "artifact": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/results/policy-bad.json"
     },
     "generated": {
       "label": "kubernetes-generated",
@@ -242,5 +242,12 @@
       "goodPassed": true
     }
   },
-  "scenarios": {}
+  "scenarios": {
+    "policy-bad": {
+      "name": "policy-bad",
+      "status": "pass",
+      "detail": "bad fixtures failed as expected",
+      "generatedAt": "2026-11-19T09:48:44Z"
+    }
+  }
 }

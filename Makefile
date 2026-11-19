@@ -5,7 +5,7 @@ ROOT := $(CURDIR)
 export PATH := $(ROOT)/.tools/bin:$(PATH)
 export PYTHONPATH := $(ROOT)/scripts
 PYTHON ?= python3
-SCENARIO ?= policy-bad
+SCENARIO ?= auto
 
 .PHONY: help tools preflight test-unit test-offline policy-test infracost-test test up cluster \
         install workloads recommendations overlay demo fast-reset scenario status clean clean-all
@@ -38,9 +38,8 @@ policy-test: ## Run the Conftest good/bad Kubernetes scenarios only
 infracost-test: ## Run the offline Infracost bad/good budget scenarios only
 	@bash scripts/infracost_check.sh all
 
-test: test-offline ## Offline suite + live checks when the cluster exists
-	@bash scripts/scenario.sh auto
-	@$(PYTHON) scripts/summary.py
+test: ## Offline suite + live checks when the cluster exists
+	@bash scripts/test.sh $(SCENARIO)
 
 up: ## Create/verify the cluster, workloads and recommendations
 	@bash scripts/up.sh

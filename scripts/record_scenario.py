@@ -28,3 +28,7 @@ def main() -> int:
     (RESULTS / f"scenario-{args.name}.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(f"scenario {args.name}: {args.status} {args.detail}")
     return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
