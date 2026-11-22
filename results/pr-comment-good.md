@@ -1,6 +1,6 @@
 ## FinOps PR gate — ✅ PASS
 
-Variant: `good` · Generated: 2026-11-19 09:49 UTC
+Variant: `good` · Generated: 2026-11-22 08:15 UTC
 
 | Check | Result | Detail |
 |---|---|---|

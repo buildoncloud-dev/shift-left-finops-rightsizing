@@ -5,13 +5,13 @@
 		"successes": 0,
 		"failures": [
 			{
-				"msg": "monthly cost increase $621.53 exceeds the allowed budget of $%!f(int64=75)",
+				"msg": "monthly cost increase $621.53 exceeds the allowed budget of $75",
 				"metadata": {
 					"query": "data.main.deny"
 				}
 			},
 			{
-				"msg": "resulting monthly cost $803.64 exceeds the ceiling of $%!f(int64=600)",
+				"msg": "resulting monthly cost $803.64 exceeds the ceiling of $600",
 				"metadata": {
 					"query": "data.main.deny"
 				}

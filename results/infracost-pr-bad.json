@@ -4,7 +4,7 @@
     "platform": "infracost-mock",
     "basePath": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/terraform/baseline",
     "headPath": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/terraform/pr-bad",
-    "generatedAt": "2026-11-19T09:49:21Z"
+    "generatedAt": "2026-11-22T08:15:31Z"
   },
   "currency": "USD",
   "baseTotalMonthlyCost": "182.11",

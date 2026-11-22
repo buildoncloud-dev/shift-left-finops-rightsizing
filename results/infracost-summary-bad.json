@@ -6,8 +6,8 @@
   "headMonthlyCostUsd": 803.64,
   "deltaMonthlyCostUsd": 621.53,
   "violations": [
-    "monthly cost increase $621.53 exceeds the allowed budget of $%!f(int64=75)",
-    "resulting monthly cost $803.64 exceeds the ceiling of $%!f(int64=600)"
+    "monthly cost increase $621.53 exceeds the allowed budget of $75",
+    "resulting monthly cost $803.64 exceeds the ceiling of $600"
   ],
   "artifact": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/results/infracost-pr-bad.json"
 }

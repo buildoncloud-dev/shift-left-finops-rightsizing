@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T09:49:49Z",
+  "generatedAt": "2026-11-22T08:15:40Z",
   "cluster": {
     "name": "finops-poc",
     "context": "kind-finops-poc"
@@ -140,9 +140,35 @@
           "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/scripts/policy_check.sh",
           "generated"
         ]
+      },
+      {
+        "name": "summary",
+        "seconds": 0.19,
+        "budgetSeconds": 20,
+        "status": "pass",
+        "exitCode": 0,
+        "note": "",
+        "startedAt": "2026-11-19T09:49:49Z",
+        "command": [
+          "python3",
+          "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/scripts/summary.py"
+        ]
+      },
+      {
+        "name": "report",
+        "seconds": 0.17,
+        "budgetSeconds": 20,
+        "status": "pass",
+        "exitCode": 0,
+        "note": "",
+        "startedAt": "2026-11-19T09:49:50Z",
+        "command": [
+          "python3",
+          "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/scripts/report.py"
+        ]
       }
     ],
-    "totalSeconds": 39.98,
+    "totalSeconds": 40.34,
     "coldUpBudgetSeconds": 720,
     "warmDemoBudgetSeconds": 900,
     "overBudgetPhases": []
@@ -192,8 +218,8 @@
       "headMonthlyCostUsd": 803.64,
       "deltaMonthlyCostUsd": 621.53,
       "violations": [
-        "monthly cost increase $621.53 exceeds the allowed budget of $%!f(int64=75)",
-        "resulting monthly cost $803.64 exceeds the ceiling of $%!f(int64=600)"
+        "monthly cost increase $621.53 exceeds the allowed budget of $75",
+        "resulting monthly cost $803.64 exceeds the ceiling of $600"
       ],
       "artifact": "/mnt/d/New folder (6)/2026-09-22/shift-left-finops-rightsizing/results/infracost-pr-bad.json"
     },

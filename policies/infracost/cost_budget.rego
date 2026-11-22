@@ -11,14 +11,14 @@ import rego.v1
 
 deny contains msg if {
 	delta := to_number(input.diffTotalMonthlyCost)
-	budget := data.budget.maxMonthlyIncreaseUsd
+	budget := to_number(data.budget.maxMonthlyIncreaseUsd)
 	delta > budget
-	msg := sprintf("monthly cost increase $%.2f exceeds the allowed budget of $%.2f", [delta, budget])
+	msg := sprintf("monthly cost increase $%.2f exceeds the allowed budget of $%v", [delta, budget])
 }
 
 deny contains msg if {
 	total := to_number(input.totalMonthlyCost)
-	ceiling := data.budget.maxTotalMonthlyCostUsd
+	ceiling := to_number(data.budget.maxTotalMonthlyCostUsd)
 	total > ceiling
-	msg := sprintf("resulting monthly cost $%.2f exceeds the ceiling of $%.2f", [total, ceiling])
+	msg := sprintf("resulting monthly cost $%.2f exceeds the ceiling of $%v", [total, ceiling])
 }
